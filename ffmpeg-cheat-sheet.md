@@ -1,5 +1,10 @@
 # DVB-S2 related 
 
+### Check webcam output formats
+```bash
+ffmpeg -f v4l2 -list_formats all -i /dev/video0
+```
+
 ### Prepare a MPEG TS to be send in GNU Radio DVB-S2 modulator (16APSK)
 
 ```bash
