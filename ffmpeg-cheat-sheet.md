@@ -33,7 +33,12 @@ Notes (1-June-2018)
 3. 720p definitely needs compression, works but laggy image and lots of frame drops.
 4. The TS bitrate for 16APSK is limited to 17.8269 Mbps according to http://www.satbroadcasts.com/DVB-S_Bitrate_and_Bandwidth_Calculator.html, I currently use 17498k.
 
-Update: Apparently you can grab direct MJPEG from the camera!
+Update: Apparently you can grab direct MJPEG from this specific camera. Using this statement below gave me the best results for 720p30. It still needs to be converter to mpeg (hence the mpeg2video converter).
+
 ```bash
-ffmpeg -f v4l2 -thread_queue_size 200 -framerate 30 -input_format mjpeg -video_size 1280x720 -i /dev/video0 -c:v copy -f mpegts stream.ts
+ffmpeg -f v4l2 -input_format mjpeg -i /dev/video0 -c:v mpeg2video -pix_fmt yuv420p -qscale:v 2 -b:v 15M -maxrate 15M -minrate 15M -bufsize 2M -f mpegts test.ts
 ```
+This all should be easier with the RPi camera as it can do raw H.264 endcoding.
+
+ToDo:
+* currently with 5ksyms/s, 16APSK, 0.35 rolloff I can achieve 17498kbit/s. I should check if the link budgets closes for these modulations.
