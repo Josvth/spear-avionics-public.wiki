@@ -32,3 +32,8 @@ Notes (1-June-2018)
 2. Higher resolutions likely require compression (maybe 576p is possible but I haven't tested it yet)
 3. 720p definitely needs compression, works but laggy image and lots of frame drops.
 4. The TS bitrate for 16APSK is limited to 17.8269 Mbps according to http://www.satbroadcasts.com/DVB-S_Bitrate_and_Bandwidth_Calculator.html, I currently use 17498k.
+
+Update: Apparently you can grab direct MJPEG from the camera!
+```bash
+ffmpeg -f v4l2 -thread_queue_size 200 -framerate 30 -input_format mjpeg -video_size 1280x720 -i /dev/video0 -c:v copy -f mpegts stream.ts
+```
