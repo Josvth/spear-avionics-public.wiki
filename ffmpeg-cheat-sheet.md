@@ -22,8 +22,8 @@ ffmpeg -f v4l2 -thread_queue_size 200 -framerate 30 -video_size 640x480 -i /dev/
 ```
 Then use the prepare MPEG TS command to copy test.ts TS to stream.ts fifo.
 
-_Notes (1-June-2018)_
-1. _640x480p30 is the maximum I have tested stable so far using the Logitech C270 webcam_
-2. _Higher resolutions likely require compression (maybe 576p is possible I haven't tested that_
-3. _720p definitely needs compression, works but laggy image and lots of frame drops._
-4. _The TS bitrate for 16APSK is limited to 17.8269 Mbps according to http://www.satbroadcasts.com/DVB-S_Bitrate_and_Bandwidth_Calculator.html, I currently use 17498k._
+Notes (1-June-2018)
+1. 640x480p30 is the maximum I have tested stable so far using the Logitech C270 webcam
+2. Higher resolutions likely require compression (maybe 576p is possible but I haven't tested it yet)
+3. 720p definitely needs compression, works but laggy image and lots of frame drops.
+4. The TS bitrate for 16APSK is limited to 17.8269 Mbps according to http://www.satbroadcasts.com/DVB-S_Bitrate_and_Bandwidth_Calculator.html, I currently use 17498k.
