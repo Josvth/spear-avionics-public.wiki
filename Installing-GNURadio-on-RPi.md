@@ -8,3 +8,7 @@ start with:
 4. Install GR-limesdr plugin: https://wiki.myriadrf.org/Gr-limesdr_Plugin_for_GNURadio
 
 
+
+https://ranous.files.wordpress.com/2018/02/rtl-sdr4linux_quickstartv2-18.pdf
+
+
