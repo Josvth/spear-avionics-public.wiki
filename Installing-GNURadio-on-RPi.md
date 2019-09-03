@@ -4,3 +4,6 @@ start with:
 
 ```sudo apt install libsoapysdr-dev libi2c-dev libusb-1.0-0-dev git g++ cmake libsqlite3-dev libwxgtk3.0-dev freeglut3-dev```
 
+3. Follow from point 2.2 onward. Use 2 cores, not all 4, the RPi will kill itself
+
+
